@@ -29,13 +29,350 @@ th{background:#c4d3c607;color:#97a79c;font-weight:500}td,th{border-color:#b7c8ba
 @media(max-width:650px){header{padding-top:26px}h1{font-size:18px}.primary .value{font-size:45px}.metric,.chart,.risk-panel,.section{border-radius:19px}}
 
 .connection{display:flex;gap:8px;align-items:center;font-size:12px;color:#a0b9a9;margin:-6px 0 22px;line-height:1.7;flex-wrap:wrap}.connection:before{content:'';width:7px;height:7px;border-radius:50%;background:#e3ad67;flex-shrink:0}.connection[data-mode=live]:before{background:#64d9a5}.connection[data-mode=offline]:before{background:#e3ad67}.pnl{font-size:19px!important;font-variant-numeric:tabular-nums;margin:10px 0}.pnl.negative{color:#e6a99c}.pnl.positive{color:#83d4a6}#counter-detail{line-height:1.6;margin-top:4px}#nav{transition:color .3s}#nav.changed{color:#8ce6b6}#benchmark-position{font-size:16px;line-height:1.8}#benchmark-time{margin-top:6px}.connection a{white-space:nowrap}
-</style></head><body><header><h1>AI Investment Fund</h1><span>Paper trading · EUR</span></header><nav aria-label="Hoofdnavigatie"><a class="active" href="#overview">Overzicht</a><a href="#order-section">Orders</a><a href="#analysis-section">AI-analyse</a><a href="#history-section">Historie</a></nav><main><div class="top" id="overview"><div><h2>Portefeuille</h2><div class="sub" id="asof">Gegevens laden…</div></div><button id="refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 7a7 7 0 0 1 11-2l3 3M4 16l3 3a7 7 0 0 0 11-2"/></svg>Vernieuwen</button></div><div id="connection" class="connection" role="status">Verbinding controleren…</div><div id="error" role="alert"></div><section class="metrics" aria-label="Kerncijfers"><div class="metric primary"><div class="label">Totale portefeuillewaarde</div><div class="value" id="nav">—</div><div class="delta pnl" id="total">—</div><div class="sub" id="counter-detail"></div><div class="goal-row"><span id="goal-label">Doel: € 5.000,00</span><span id="goal-percent">—</span></div><div class="progress" role="progressbar" aria-label="Portefeuillewaarde ten opzichte van doel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="goal-bar" style="width:0%"></span></div></div><div class="metric smallmetric"><div class="value" id="available">—</div><div class="label">Beschikbaar</div></div><div class="metric smallmetric"><div class="value" id="reserved">—</div><div class="label">Gereserveerd</div></div></section><div class="chart-grid"><section class="chart"><div class="charthead"><h2>Historisch rendement</h2><div class="legend"><span>Fonds</span><span>VWCE-benchmark</span></div></div><svg id="chart" viewBox="0 0 1000 250" role="img" aria-label="Historisch rendement fonds en benchmark"></svg><div class="chartnote" id="chartnote"></div></section><aside class="risk-panel" aria-label="Benchmark en risico"><div><div class="label">Benchmark</div><div class="benchmark-value" id="benchmark-nav">—</div><div class="sub" id="bench">—</div></div><div class="risk" id="risk"></div><div class="dayline"><span>Dagresultaat</span><span id="daily">—</span></div></aside></div><section class="section" aria-label="Benchmarkpositie"><h2>Benchmark · VWCE</h2><div id="benchmark-position"></div><div class="sub" id="benchmark-time"></div></section><div id="notice" class="notice">Uitsluitend fictief geld.</div><section class="section" id="order-section"><h2>Openstaande orders</h2><div class="scroll" id="orders"></div></section><div class="pair"><section class="section"><h2>Actuele posities</h2><div class="scroll" id="positions"></div><div class="sub" id="cash"></div></section><section class="section analysis" id="analysis-section"><h2>Laatste AI-marktanalyse</h2><div id="analysis"></div></section></div><section class="section" id="history-section"><h2>Handelsbeslissingen</h2><div id="decisions"></div></section><section class="section"><div class="charthead"><h2>Transactiegeschiedenis</h2><label class="sub">Rekening <select id="account"><option value="all">Alle</option><option value="fund">Fonds</option><option value="benchmark">Benchmark</option></select></label></div><div class="scroll" id="transactions"></div><button id="csv" style="margin-top:14px">Download transacties (CSV)</button></section><details class="disclosure"><summary>Bronnen, kosten en meetdefinities</summary><p>Start: 17 november 2026 · €1.000 per gescheiden rekening. Alle bedragen zijn fictief. €1 vaste kosten per uitgevoerde order. Spread: geschat 0,10% per zijde. Niet-EUR wisselkosten: geschat 0,10%. Aandelen-TOB: 0,35%; VWCE: conservatieve schatting 1,32%, registratie nog te bevestigen (alternatief 0,12%). Fractionele aandelen tot 8 decimalen zijn een simulatieaanname. Gemiddelde kostprijs omvat aankoopkosten en taksen. Benchmark koopt op 18 november tegen de reguliere Xetra-opening, fondsorder tegen de Nasdaq-opening.</p><p>Koersen uit gratis bronnen kunnen vertraagd zijn. Uitvoering vereist verificatie van de vooraf vastgelegde opening. Ontbrekende of te oude waarderingen blijven onbekend. Dagwinst vergelijkt met de laatste opgeslagen eerdere dag; zolang die ontbreekt staat er geen dagwinst. Maximale drawdown gebruikt dagsnapshots en mist intradagverliezen. Volatiliteit en Sharpe worden pas na 20 dagelijkse rendementen getoond; annualisatie 252 dagen, Sharpe met risicovrije rente 0%. Weekenden zonder beursbeweging tellen niet als extra dagelijkse rendementen.</p><div id="sources"></div></details><details class="disclosure"><summary>Uitvoeringsstatus</summary><div id="runs"></div></details><div class="foot">Fictief startkapitaal €1.000 · Doel €5.000 · Geen aanvullende stortingen · <a href="state.json" download="fund-state.json">Download volledig overzicht</a><p>Cloudplanning wordt door Codex beheerd. Deze website controleert elke 15 seconden de laatst gepubliceerde export. Koersen en AI-analyses veranderen pas na een evaluatie en geslaagde publicatie. Een cloudomgeving kan worden beëindigd; onafhankelijke permanente opslag is nog niet bewezen.</p></div></main><script>
-let data,loading=false,lastRevision=null,deliveryMode='live',lastChecked=null;
-async function readData(){const r=await fetch('state.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!r.ok)throw Error('Grootboek niet bereikbaar');deliveryMode='live';return await r.json()}
-function freshness(d){const el=document.getElementById('connection');el.dataset.mode=deliveryMode;const ledger=d.ledger_updated_at||d.runs?.[0]?.finished_at||d.as_of;el.textContent=deliveryMode==='live'?'Online export · controle elke 15 sec · gecontroleerd '+date(lastChecked)+' · grootboek '+date(ledger):'Offline momentopname · opgeslagen '+date(ledger)+' · geen automatische verbinding';set('asof','Grootboek '+date(ledger)+' · Belgische tijd')}
-const money=v=>v==null?'—':new Intl.NumberFormat('nl-BE',{style:'currency',currency:'EUR'}).format(v/100);const pct=v=>v==null?'—':new Intl.NumberFormat('nl-BE',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v)+'%';const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const date=s=>new Date(s).toLocaleString('nl-BE',{timeZone:'Europe/Brussels'});const table=(headers,rows,empty)=>rows.length?'<table><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<div class="empty">'+esc(empty)+'</div>';const set=(id,s)=>document.getElementById(id).textContent=s;
-function draw(){const chart=document.getElementById('chart'),width=Math.max(280,chart.clientWidth);chart.setAttribute('viewBox','0 0 '+width+' 250');const f=data.accounts.fund,b=data.accounts.benchmark;const days=[...new Set([...f.history,...b.history].map(r=>r.session_date))].sort();const observed=[...f.history,...b.history].filter(x=>x.nav_cents!=null).map(x=>(x.nav_cents/f.initial_cents-1)*100);let lo=Math.min(-1,...observed),hi=Math.max(1,...observed);const y=v=>210-(v-lo)/(hi-lo)*170,x=i=>70+i/(Math.max(1,days.length-1))*(width-95);let svg='';for(let i=0;i<5;i++){let v=lo+(hi-lo)*i/4;svg+=`<line x1="65" x2="${width-20}" y1="${y(v)}" y2="${y(v)}" stroke="#c3eada25"/><text x="4" y="${y(v)+4}" font-size="12" fill="#9acbb7">${pct(v)}</text>`;}[f,b].forEach((a,i)=>{let last=null;a.history.forEach(r=>{let k=days.indexOf(r.session_date);if(r.nav_cents==null){last=null;return}let yy=y((r.nav_cents/a.initial_cents-1)*100);if(last)svg+=`<line x1="${last[0]}" y1="${last[1]}" x2="${x(k)}" y2="${yy}" stroke="${i?'#8eaff0':'#64d9a5'}" stroke-width="2.5"/>`;svg+=`<circle cx="${x(k)}" cy="${yy}" r="${i?3:5}" fill="${i?'#8eaff0':'#64d9a5'}"><title>${esc(r.session_date)}: ${money(r.nav_cents)}</title></circle>`;last=[x(k),yy];});});days.forEach((d,i)=>{if(i===0||i===days.length-1)svg+=`<text x="${x(i)}" y="240" text-anchor="middle" font-size="12" fill="#9acbb7">${esc(d)}</text>`});document.getElementById('chart').innerHTML=svg;set('chartnote',days.length<2?'Eén startmeting beschikbaar. Een rendementshistorie ontstaat na volgende beursdagen.':'Dagsnapshots in EUR, na geregistreerde kosten. Ontbrekende waarden worden niet doorgetrokken.');}
-function transactions(){const a=document.getElementById('account').value;const rows=data.transactions.filter(t=>a==='all'||t.account===a);document.getElementById('transactions').innerHTML=table(['Order','Rekening','Tijd','Instrument','Zijde','Aantal','Brutobedrag','Kosten + taks','Cashmutatie'],rows.map(t=>[esc(t.order_id),esc(t.account),esc(date(t.market_at)),esc(t.symbol),esc(t.side),esc(t.quantity),money(t.notional_cents),money(t.fee_cents+t.tax_cents+t.fx_cost_cents),money(t.cash_delta_cents)]),'Nog geen transacties uitgevoerd.');}
-async function load(){if(loading)return;loading=true;try{const next=await readData();lastChecked=new Date().toISOString();const revision=next.revision||next.as_of;if(data&&lastRevision===revision){data=next;freshness(data);set('error','');return}const oldNav=data?.accounts?.fund?.nav_cents;data=next;lastRevision=revision;const f=data.accounts.fund,b=data.accounts.benchmark;set('asof','Stand '+date(data.as_of)+' · Belgische tijd');set('nav',money(f.nav_cents));const navEl=document.getElementById('nav');if(oldNav!==undefined&&oldNav!==f.nav_cents){navEl.classList.add('changed');setTimeout(()=>navEl.classList.remove('changed'),1000)}const priceTimes=f.positions.map(p=>p.price_at).filter(Boolean).sort();set('counter-detail',f.positions.length?'Inclusief '+money(f.cash_cents)+' cash · koersmoment '+(priceTimes.length?date(priceTimes[0]):'onbekend'):'Volledig cash · nog geen uitgevoerde fondsaankoop');const pnl=f.nav_cents==null?null:f.nav_cents-f.initial_cents;set('total',(pnl>0?'+':'')+money(pnl)+' winst / verlies · '+pct(f.return_pct));document.getElementById('total').className='delta pnl '+(pnl<0?'negative':pnl>0?'positive':'');set('available',money(f.available_cents));set('reserved',money(f.reserved_cents));set('benchmark-nav',money(b.nav_cents));const bp=b.positions[0];set('benchmark-position',bp?bp.quantity+' VWCE · waarde '+money(b.nav_cents)+' · '+money(b.nav_cents==null?null:b.nav_cents-b.initial_cents)+' winst / verlies':'Benchmarkorder nog niet uitgevoerd');set('benchmark-time',bp?.price_at?'Vertraagde / laatst geverifieerde koers van '+date(bp.price_at)+' · onafhankelijk van het AI-fonds':'');const progress=f.nav_cents==null?null:f.nav_cents/f.target_cents*100;set('goal-label','Doel: '+money(f.target_cents));set('goal-percent',pct(progress));document.getElementById('goal-bar').style.width=Math.min(100,Math.max(0,progress??0))+'%';document.querySelector('[role=progressbar]').setAttribute('aria-valuenow',Math.min(100,Math.max(0,progress??0)));document.querySelector('[role=progressbar]').setAttribute('aria-valuetext',progress==null?'Waarde onbekend':pct(progress)+' van het doel; dit is geen beleggingsrendement');set('cash',money(f.cash_cents)+' cash · '+money(f.reserved_cents)+' gereserveerd');set('daily',money(f.daily_pnl_cents));set('bench',pct(b.return_pct)+' rendement');set('notice','Uitsluitend fictief geld. '+(f.complete?'':'Waardering onvolledig. ')+(data.orders.some(o=>o.status==='PENDING')?'Orders wachten op hun vooraf vastgelegde, verifieerbare uitvoeringskoers.':'Geen openstaande orders.'));draw();document.getElementById('risk').innerHTML=[['Maximale drawdown',pct(f.metrics.max_drawdown==null?null:f.metrics.max_drawdown*100)],['Volatiliteit (jaar)',pct(f.metrics.volatility==null?null:f.metrics.volatility*100)],['Sharpe (rente 0%)',f.metrics.sharpe?.toFixed(2)??'—'],['Verschil met benchmark',pct(f.return_pct==null||b.return_pct==null?null:f.return_pct-b.return_pct)]].map(([k,v])=>'<div>'+k+'<strong>'+v+'</strong></div>').join('');document.getElementById('positions').innerHTML=table(['Instrument','Aantal','Gem. aankoopprijs','Waarde','Koersmoment'],f.positions.map(p=>[esc(p.symbol),esc(p.quantity),money(Number(p.average_cost_eur)*100),money(p.value_cents)+(p.stale?' (verouderd)':''),p.price_at?esc(date(p.price_at)):'Onbekend']),'Nog geen uitgevoerde fondsaankopen. '+money(f.cash_cents)+' cash; de benchmark staat hierboven apart.');document.getElementById('orders').innerHTML=table(['Order','Rekening','Instrument','Budget incl. kosten','Uitvoering','Status'],data.orders.filter(o=>o.status==='PENDING').map(o=>[esc(o.id),o.account==='fund'?'Fonds':'Benchmark',esc(o.symbol),money(o.budget_cents),esc(o.target_session)+' · '+(o.symbol==='GOOGL'?'Nasdaq':'Xetra')+(o.execution_mode==='NEXT_QUOTE'?' · eerstvolgende gecontroleerde koers':' opening'),'<span class="pending">In afwachting</span>']),'Geen openstaande orders.');const an=data.analyses[0];document.getElementById('analysis').innerHTML=an?'<div class="sub">'+esc(date(an.recorded_at))+' · '+esc(an.model)+'</div><p>'+esc(an.text.split('\n\n')[0])+'</p><details><summary>Lees de volledige analyse</summary><p>'+esc(an.text.split('\n\n').slice(1).join('\n\n'))+'</p></details>':'<p>Nog geen AI-analyse opgeslagen.</p>';document.getElementById('decisions').innerHTML=data.decisions.map(d=>'<article class="decision"><details><summary><strong>'+esc(d.action)+' · '+esc(d.id)+'</strong><div class="sub">'+esc(date(d.recorded_at))+' · '+esc(d.model)+'</div></summary><p>'+esc(d.rationale)+'</p></details></article>').join('');let sources=data.analyses.flatMap(a=>JSON.parse(a.sources_json));document.getElementById('sources').innerHTML=[...new Map(sources.map(s=>[s.url,s])).values()].map(s=>{try{let u=new URL(s.url);if(u.protocol!=='https:')return '';return '<p><a target="_blank" rel="noopener noreferrer" href="'+esc(u.href)+'">'+esc(s.title||u.hostname)+'</a> · beschikbaar '+esc(s.available_at)+'</p>'}catch{return ''}}).join('');document.getElementById('runs').innerHTML=data.runs.map(r=>'<p>'+esc(date(r.started_at))+' · '+esc(r.status)+'</p><pre style="white-space:pre-wrap">'+esc(JSON.stringify(JSON.parse(r.details),null,2))+'</pre>').join('')||'<p>Nog geen cyclus uitgevoerd.</p>';transactions();freshness(data);set('error','');}catch(e){document.getElementById('connection').dataset.mode='offline';set('connection','Verbinding verbroken · laatste succesvolle controle '+(lastChecked?date(lastChecked):'onbekend'));set('error','Verversen mislukt. Laatst geladen gegevens kunnen verouderd zijn. '+e.message)}finally{loading=false}}
-document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('nav a').forEach(n=>n.classList.toggle('active',n===a))}));document.getElementById('refresh').onclick=load;document.getElementById('account').onchange=transactions;document.getElementById('csv').onclick=()=>{if(!data)return;const a=document.getElementById('account').value,rows=data.transactions.filter(t=>a==='all'||t.account===a);const keys=['order_id','account','symbol','side','quantity','price','fx','notional_cents','fee_cents','tax_cents','fx_cost_cents','cash_delta_cents','market_at'];let csv=keys.join(',')+'\n'+rows.map(r=>keys.map(k=>'"'+String(r[k]).replaceAll('"','""')+'"').join(',')).join('\n');let u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));let link=document.createElement('a');link.href=u;link.download='paper-transactions.csv';link.click();URL.revokeObjectURL(u)};window.addEventListener('resize',()=>{if(data)draw()});window.addEventListener('focus',load);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});load();setInterval(load,15000);
-</script></body></html>
+
+.connection[data-mode=published]:before {background:#64d9a5}
+.portfolio-switch {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:500px;margin:0 0 23px;padding:5px;border:1px solid var(--edge);border-radius:16px;background:#08100c}
+.portfolio-switch button {min-height:44px;justify-content:center;padding:8px 10px;border-color:transparent;font-size:14px}
+.portfolio-switch button[aria-pressed=true] {background:#6eae8d25;border-color:#82b89c65;color:#f2faf4}
+.wallet-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.wallet-card {margin:0;text-align:left;display:block;width:100%;padding:20px;animation:none}
+.wallet-card .value {display:block;font-size:28px;line-height:1.28;margin:5px 0}
+.wallet-card .sub {display:block;font-size:13px;margin-top:8px;line-height:1.5}
+.wallet-card .pnl {font-size:15px!important}
+.analysis p,.decision p {overflow-wrap:anywhere;white-space:pre-line}
+#strategy {margin:0 0 20px;line-height:1.55}
+[hidden] {display:none!important}
+@media(max-width:440px){.wallet-grid{gap:8px}.wallet-card{padding:13px 10px}.wallet-card .value{font-size:23px}.wallet-card .pnl{font-size:13px!important}}
+
+</style></head>
+<body>
+<header><h1>AI Investment Fund</h1><span>Paper trading · EUR</span></header>
+<nav aria-label="Hoofdnavigatie">
+  <a class="active" href="#overview">Overzicht</a>
+  <a href="#order-section">Orders</a>
+  <a href="#analysis-section">AI-analyse</a>
+  <a href="#history-section">Historie</a>
+</nav>
+<main>
+  <div class="top" id="overview">
+    <div><h2 id="portfolio-title">Samen</h2><div class="sub" id="asof">Gegevens laden…</div></div>
+    <button id="refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 7a7 7 0 0 1 11-2l3 3M4 16l3 3a7 7 0 0 0 11-2"/></svg>Vernieuwen</button>
+  </div>
+  <div class="portfolio-switch" role="group" aria-label="Portefeuilleweergave">
+    <button type="button" data-wallet="combined" aria-pressed="true">Samen</button>
+    <button type="button" data-wallet="fund" aria-pressed="false">Normaal</button>
+    <button type="button" data-wallet="extreme" aria-pressed="false">Extreem</button>
+  </div>
+  <div id="connection" class="connection" role="status">Verbinding controleren…</div>
+  <div id="error" role="alert"></div>
+  <p id="strategy" class="sub"></p>
+  <section class="metrics" aria-label="Kerncijfers">
+    <div class="metric primary">
+      <div class="label" id="nav-label">Totale portefeuillewaarde</div>
+      <div class="value" id="nav">—</div>
+      <div class="delta pnl" id="total">—</div>
+      <div class="sub" id="counter-detail"></div>
+      <div id="goal">
+        <div class="goal-row"><span id="goal-label"></span><span id="goal-percent"></span></div>
+        <div class="progress" role="progressbar" aria-label="Portefeuillewaarde ten opzichte van het doel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="goal-bar" style="width:0%"></span></div>
+      </div>
+    </div>
+    <div class="metric smallmetric"><div class="value" id="available">—</div><div class="label">Vrije cash</div></div>
+    <div class="metric smallmetric"><div class="value" id="reserved">—</div><div class="label">Gereserveerd</div></div>
+  </section>
+  <div class="wallet-grid" id="wallet-cards" aria-label="Resultaat per portefeuille"></div>
+  <div class="chart-grid">
+    <section class="chart">
+      <div class="charthead"><h2>Historisch rendement</h2><div class="legend" id="legend"></div></div>
+      <svg id="chart" viewBox="0 0 1000 250" role="img" aria-label="Historisch rendement"></svg>
+      <div class="chartnote" id="chartnote"></div>
+    </section>
+    <aside class="risk-panel" aria-label="Vergelijking en risico">
+      <div class="label" id="side-title"></div>
+      <div class="benchmark-value" id="benchmark-nav"></div>
+      <div class="sub" id="bench"></div>
+      <div class="risk" id="risk"></div>
+      <div class="dayline" id="daily-row"><span>Dagresultaat</span><span id="daily">—</span></div>
+    </aside>
+  </div>
+  <section class="section" id="benchmark-section" aria-label="Benchmarkpositie">
+    <h2>Benchmark · VWCE</h2>
+    <div id="benchmark-position"></div><div class="sub" id="benchmark-time"></div>
+  </section>
+  <div id="notice" class="notice">Uitsluitend fictief geld.</div>
+  <section class="section" id="order-section"><h2>Openstaande orders</h2><div class="scroll" id="orders"></div></section>
+  <div class="pair">
+    <section class="section"><h2>Actuele posities</h2><div class="scroll" id="positions"></div><div class="sub" id="cash"></div></section>
+    <section class="section analysis" id="analysis-section"><h2>Laatste AI-analyse</h2><div id="analysis"></div></section>
+  </div>
+  <section class="section" id="history-section"><h2>Handelsbeslissingen</h2><div id="decisions"></div></section>
+  <section class="section">
+    <div class="charthead"><h2>Transactiegeschiedenis</h2><label class="sub" id="transaction-filter">Rekening <select id="account"></select></label></div>
+    <div class="scroll" id="transactions"></div><button id="csv" style="margin-top:14px">Download transacties (CSV)</button>
+  </section>
+  <details class="disclosure">
+    <summary>Bronnen, kosten en definities</summary>
+    <p>Elke portefeuille begon met €1.000 fictief geld. Samen telt de twee portefeuilles op. VWCE staat als aparte benchmark bij Normaal. Rendement per portefeuille wordt gemeten vanaf de eigen start. De vergelijking in Samen begint bij de start van Extreem.</p>
+    <p>Per transactie rekenen we €1 vaste kosten, geschatte spread van 0,10% per zijde en geschatte valutawisselkosten van 0,10% bij USD. De Belgische beurstaks is gemodelleerd op 0,35% voor aandelen en conservatief 1,32% voor VWCE. Aantallen zijn fractioneel. De gemiddelde aankoopprijs bevat aankoopkosten en taks.</p>
+    <div id="sources"></div>
+  </details>
+  <details class="disclosure"><summary>Uitvoeringsstatus</summary><div id="runs"></div></details>
+  <div class="foot"><a href="state.json" download="fund-state.json">Download volledig overzicht</a><p id="publication-note"></p></div>
+</main>
+<script>
+const publishedExport = true;
+let data, loading = false, lastRevision, lastChecked, deliveryMode = 'live';
+let selected = 'combined';
+const names = {combined: 'Samen', fund: 'Normaal', extreme: 'Extreem', benchmark: 'VWCE-benchmark'};
+const colours = ['#64d9a5', '#8eaff0'];
+const byId = id => document.getElementById(id);
+const set = (id, value) => { byId(id).textContent = value; };
+const money = v => v == null ? '—' : new Intl.NumberFormat('nl-BE', {style:'currency', currency:'EUR'}).format(v / 100);
+const pct = v => v == null ? '—' : new Intl.NumberFormat('nl-BE', {style:'percent', minimumFractionDigits:2, maximumFractionDigits:2}).format(v / 100);
+const date = v => v ? new Date(v).toLocaleString('nl-BE', {timeZone:'Europe/Brussels'}) : 'onbekend';
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+const sign = v => v > 0 ? '+' : '';
+const tone = v => v < 0 ? 'negative' : v > 0 ? 'positive' : '';
+const pnl = a => a.nav_cents == null ? null : a.nav_cents - a.initial_cents;
+const rate = (value, start) => value == null || !start ? null : (value - start) / start * 100;
+const total = (rows, key) => rows.some(row => row[key] == null) ? null : rows.reduce((amount, row) => amount + row[key], 0);
+const visible = row => selected === 'combined' ? row.account !== 'benchmark' : (row.account ?? 'fund') === selected;
+const venue = symbol => symbol.endsWith('.AS') ? 'Euronext Amsterdam' : symbol.endsWith('.DE') ? 'Xetra' : 'Nasdaq';
+
+async function readData(){
+  const response = await fetch('state.json?t=' + Date.now(), {cache:'no-store', signal:AbortSignal.timeout(6000)});
+  if (!response.ok) throw Error('Grootboek niet bereikbaar');
+  const next = await response.json();
+  deliveryMode = publishedExport ? 'published' : next.delivery === 'live-ledger' ? 'live' : 'published';
+  return next;
+}
+function freshness(d){
+  const ledger = d.ledger_updated_at || d.runs?.[0]?.finished_at || d.as_of;
+  byId('connection').dataset.mode = deliveryMode;
+  const label = {live:'Verbonden met grootboek', published:'Online export', offline:'Offline momentopname'}[deliveryMode];
+  set('connection', label + ' · bijgewerkt ' + date(ledger));
+  set('asof', 'Stand ' + date(d.as_of) + ' · Belgische tijd');
+  set('publication-note', deliveryMode === 'published'
+    ? 'De pagina kijkt elke 15 seconden of er een nieuwe export is gepubliceerd.'
+    : deliveryMode === 'live' ? 'De pagina leest elke 15 seconden het grootboek.' : 'Deze momentopname bevat de laatst opgeslagen gegevens.');
+}
+function table(headers, rows, empty){
+  if (!rows.length) return '<div class="empty">' + esc(empty) + '</div>';
+  return '<table><thead><tr>' + headers.map(h => '<th scope="col">' + esc(h) + '</th>').join('')
+    + '</tr></thead><tbody>' + rows.map(row => '<tr>' + row.map(value => '<td>' + esc(value) + '</td>').join('')).join('') + '</tbody></table>';
+}
+function view(){
+  const wallets = [data.accounts.fund, data.accounts.extreme].filter(Boolean);
+  if (selected !== 'combined') return data.accounts[selected];
+  const combined = Object.fromEntries(['initial_cents','cash_cents','available_cents','reserved_cents','nav_cents','daily_pnl_cents']
+    .map(key => [key, total(wallets, key)]));
+  combined.positions = wallets.flatMap(a => a.positions);
+  combined.return_pct = rate(combined.nav_cents, combined.initial_cents);
+  return combined;
+}
+function comparisonReturn(id){
+  const baseline = data.comparison?.initial_cents[id];
+  return rate(data.accounts[id]?.nav_cents, baseline);
+}
+function series(){
+  if (selected === 'combined' && data.comparison){
+    const first = data.accounts.extreme.history[0]?.session_date;
+    return ['fund', 'extreme'].map(id => ({
+      name:names[id],
+      points:data.accounts[id].history.filter(row => first && row.session_date >= first).map(row => ({
+        day:row.session_date,
+        value:rate(row.nav_cents, data.comparison.initial_cents[id])
+      }))
+    }));
+  }
+  const ids = selected === 'extreme' ? ['extreme'] : ['fund','benchmark'];
+  return ids.filter(id => data.accounts[id]).map(id => ({
+    name:names[id],
+    points:data.accounts[id].history.map(row => ({day:row.session_date, value:rate(row.nav_cents, data.accounts[id].initial_cents)}))
+  }));
+}
+function draw(){
+  const chart = byId('chart');
+  const width = Math.max(280, chart.clientWidth);
+  chart.setAttribute('viewBox', '0 0 ' + width + ' 250');
+  const sets = series();
+  const days = [...new Set(sets.flatMap(s => s.points.map(p => p.day)))].sort();
+  const values = sets.flatMap(s => s.points.map(p => p.value)).filter(v => v != null);
+  const lo = Math.min(-1, ...values), hi = Math.max(1, ...values);
+  const y = v => 210 - (v - lo) / (hi - lo) * 170;
+  const x = day => 65 + days.indexOf(day) / Math.max(1, days.length - 1) * (width - 100);
+  const parts = [];
+  for (let i = 0; i < 5; i++){
+    const v = lo + (hi - lo) * i / 4;
+    parts.push('<line x1="62" x2="' + (width - 20) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#c3eada25"/>');
+    parts.push('<text x="4" y="' + (y(v) + 4) + '" font-size="12" fill="#9acbb7">' + pct(v) + '</text>');
+  }
+  sets.forEach((s, i) => {
+    let last = null;
+    for (const point of s.points){
+      if (point.value == null){ last = null; continue; }
+      const xx = x(point.day), yy = y(point.value), colour = colours[i];
+      if (last) parts.push('<line x1="' + last[0] + '" y1="' + last[1] + '" x2="' + xx + '" y2="' + yy + '" stroke="' + colour + '" stroke-width="2.5"/>');
+      parts.push('<circle cx="' + xx + '" cy="' + yy + '" r="' + (i ? 3 : 5) + '" fill="' + colour + '"><title>' + esc(s.name + ' · ' + point.day + ' · ' + pct(point.value)) + '</title></circle>');
+      last = [xx, yy];
+    }
+  });
+  const ends = [...new Set([days[0], days.at(-1)].filter(Boolean))];
+  for (const day of ends) parts.push('<text x="' + x(day) + '" y="240" text-anchor="middle" font-size="11" fill="#9acbb7">' + esc(day) + '</text>');
+  chart.innerHTML = parts.join('');
+  byId('legend').innerHTML = sets.map(s => '<span>' + esc(s.name) + '</span>').join('');
+  set('chartnote', selected === 'combined' && data.comparison
+    ? 'Rendement op gelijke meetperiode vanaf ' + date(data.comparison.started_at) + ' · dagsnapshots.'
+    : 'Dagsnapshots in EUR, na geregistreerde kosten.');
+}
+function transactions(){
+  const filter = byId('account').value;
+  return data.transactions.filter(t => visible(t) && (filter === 'all' || t.account === filter));
+}
+function renderTransactions(){
+  byId('transactions').innerHTML = table(['Order','Rekening','Tijd','Instrument','Zijde','Aantal','Brutobedrag','Kosten + taks','Cashmutatie'],
+    transactions().map(t => [t.order_id,names[t.account],date(t.market_at),t.symbol,t.side,t.quantity,money(t.notional_cents),
+      money(t.fee_cents + t.tax_cents + t.fx_cost_cents),money(t.cash_delta_cents)]), 'Nog geen transacties uitgevoerd.');
+}
+function renderComparison(account){
+  const combined = selected === 'combined';
+  const normal = selected === 'fund';
+  const benchmark = data.accounts.benchmark;
+  byId('benchmark-section').hidden = !normal;
+  byId('daily-row').hidden = account.daily_pnl_cents == null;
+  set('daily', money(account.daily_pnl_cents));
+  set('side-title', combined ? 'Sinds de start van Extreem' : normal ? 'Benchmark · VWCE' : 'Positielimiet bij aankoop');
+  set('benchmark-nav', normal ? money(benchmark.nav_cents) : combined ? '' : '65%');
+  set('bench', normal ? pct(benchmark.return_pct) + ' rendement' : combined ? date(data.comparison?.started_at) : 'Maximaal per aandeel');
+  const rows = combined
+    ? Object.keys(data.comparison?.initial_cents ?? {}).map(id => [names[id], pct(comparisonReturn(id))])
+    : [['Maximale drawdown',pct(account.metrics.max_drawdown == null ? null : account.metrics.max_drawdown * 100)],
+      ['Volatiliteit (jaar)',pct(account.metrics.volatility == null ? null : account.metrics.volatility * 100)],
+      ['Sharpe (rente 0%)',account.metrics.sharpe?.toFixed(2) ?? '—']];
+  if (normal) rows.push(['Verschil met benchmark',account.return_pct == null || benchmark.return_pct == null ? '—'
+    : new Intl.NumberFormat('nl-BE',{maximumFractionDigits:2}).format(account.return_pct - benchmark.return_pct) + ' pp']);
+  byId('risk').innerHTML = rows.map(([label,value]) => '<div>' + esc(label) + '<strong>' + esc(value) + '</strong></div>').join('');
+  const position = benchmark.positions[0];
+  set('benchmark-position', position ? position.quantity + ' VWCE · ' + money(benchmark.nav_cents) + ' · ' + money(pnl(benchmark)) + ' winst / verlies' : 'Benchmarkorder nog niet uitgevoerd');
+  set('benchmark-time', position ? 'Koersmoment ' + date(position.price_at) : '');
+}
+function render(){
+  const account = view();
+  const combined = selected === 'combined';
+  const orders = data.orders.filter(o => visible(o) && o.status === 'PENDING');
+  const chartGoal = selected === 'fund' && account.target_cents;
+  set('portfolio-title', names[selected]);
+  set('nav-label', combined ? 'Totale portefeuillewaarde' : 'Portefeuillewaarde');
+  set('strategy', combined ? 'Twee strategieën met elk €1.000 fictief startkapitaal.'
+    : selected === 'fund' ? 'Spreiding als basis, met selectieve aankopen en een langere horizon.'
+    : 'Grotere posities op basis van een concrete katalysator, met een kortere evaluatie en vooraf vastgelegde uitstapcriteria.');
+  set('nav', money(account.nav_cents));
+  const result = pnl(account);
+  set('total', sign(result) + money(result) + ' winst / verlies · ' + pct(account.return_pct));
+  byId('total').className = 'delta pnl ' + tone(result);
+  set('counter-detail', 'Startkapitaal ' + money(account.initial_cents) + ' · ' + money(account.cash_cents) + ' cash');
+  set('available', money(account.available_cents));
+  set('reserved', money(account.reserved_cents));
+  byId('goal').hidden = !chartGoal;
+  if (chartGoal){
+    const progress = rate(account.nav_cents, account.target_cents) == null ? null : account.nav_cents / account.target_cents * 100;
+    const bar = Math.max(0, Math.min(100, progress ?? 0));
+    set('goal-label', 'Doel ' + money(account.target_cents));
+    set('goal-percent', pct(progress));
+    byId('goal-bar').style.width = bar + '%';
+    byId('goal').querySelector('[role=progressbar]').setAttribute('aria-valuenow', bar);
+  }
+  byId('wallet-cards').hidden = !combined;
+  byId('wallet-cards').innerHTML = ['fund','extreme'].filter(id => data.accounts[id]).map(id => {
+    const wallet = data.accounts[id], change = pnl(wallet);
+    return '<button type="button" class="section wallet-card" data-wallet="' + id + '"><span class="label">' + names[id]
+      + '</span><span class="value">' + money(wallet.nav_cents) + '</span><span class="pnl ' + tone(change) + '">'
+      + sign(change) + money(change) + ' · ' + pct(wallet.return_pct) + '</span><span class="sub">'
+      + (id === 'fund' ? 'Spreiding' : 'Hogere concentratie') + '</span></button>';
+  }).join('');
+  renderComparison(account);
+  set('notice', account.nav_cents == null ? 'Waardering onvolledig. Een geverifieerde koers ontbreekt of is verouderd.'
+    : orders.length ? 'Openstaande orders wachten op een geverifieerde uitvoeringskoers.' : 'Geen openstaande orders.');
+  set('cash', money(account.cash_cents) + ' cash · ' + money(account.reserved_cents) + ' gereserveerd');
+  byId('positions').innerHTML = table(['Portefeuille','Instrument','Aantal','Gem. aankoopprijs','Waarde','Koersmoment'],
+    account.positions.map(p => [names[p.account],p.symbol,p.quantity,money(Number(p.average_cost_eur)*100),
+      money(p.value_cents) + (p.stale ? ' (verouderd)' : ''),date(p.price_at)]), 'Nog geen uitgevoerde aankopen.');
+  byId('orders').innerHTML = table(['Order','Portefeuille','Instrument','Zijde','Budget / aantal','Uitvoering','Status'],
+    orders.map(o => [o.id,names[o.account],o.symbol,o.side,o.side === 'BUY' ? money(o.budget_cents) : o.quantity,
+      o.target_session + ' · ' + venue(o.symbol) + (o.execution_mode === 'NEXT_QUOTE' ? ' · eerstvolgende gecontroleerde koers' : ' · opening'),
+      'In afwachting']), 'Geen openstaande orders.');
+  const analyses = data.analyses.filter(visible);
+  const latest = combined ? ['fund','extreme'].map(id => analyses.find(a => (a.account ?? 'fund') === id)).filter(Boolean) : analyses.slice(0,1);
+  byId('analysis').innerHTML = latest.map(a => '<article class="decision"><div class="sub">' + esc(names[a.account ?? 'fund'] + ' · ' + date(a.recorded_at))
+    + '</div><details><summary>Lees analyse</summary><p>' + esc(a.text) + '</p></details></article>').join('') || '<p>Nog geen AI-analyse opgeslagen.</p>';
+  byId('decisions').innerHTML = data.decisions.filter(visible).map(d => '<article class="decision"><details><summary><strong>'
+    + esc(names[d.account ?? 'fund'] + ' · ' + d.action + ' · ' + d.id) + '</strong><div class="sub">' + esc(date(d.recorded_at))
+    + '</div></summary><p>' + esc(d.rationale) + '</p></details></article>').join('') || '<p>Nog geen handelsbeslissingen opgeslagen.</p>';
+  const links = new Map(analyses.flatMap(a => JSON.parse(a.sources_json)).filter(s => s.url?.startsWith('https://')).map(s => [s.url,s]));
+  byId('sources').innerHTML = [...links.values()].map(s => '<p><a target="_blank" rel="noopener noreferrer" href="' + esc(s.url) + '">'
+    + esc(s.title || s.url) + '</a> · beschikbaar ' + esc(s.available_at) + '</p>').join('');
+  byId('runs').innerHTML = data.runs.map(r => '<p>' + esc(date(r.started_at) + ' · ' + r.status) + '</p><pre style="white-space:pre-wrap">'
+    + esc(JSON.stringify(JSON.parse(r.details),null,2)) + '</pre>').join('') || '<p>Nog geen cyclus uitgevoerd.</p>';
+  const select = byId('account'), previous = select.value;
+  const options = combined ? ['fund','extreme'].filter(id => data.accounts[id]) : [selected];
+  select.replaceChildren(new Option('Alle in deze weergave','all'), ...options.map(id => new Option(names[id], id)));
+  if (options.includes(previous)) select.value = previous;
+  byId('transaction-filter').hidden = options.length <= 1;
+  document.querySelectorAll('.portfolio-switch button').forEach(button => {
+    button.disabled = button.dataset.wallet === 'extreme' && !data.accounts.extreme;
+    button.setAttribute('aria-pressed', String(button.dataset.wallet === selected));
+  });
+  renderTransactions();
+  draw();
+}
+async function load(){
+  if (loading) return;
+  loading = true;
+  try {
+    const next = await readData();
+    const revision = next.revision || next.as_of;
+    const needsRender = !data || revision !== lastRevision;
+    data = next;
+    if (selected === 'extreme' && !data.accounts.extreme) selected = 'combined';
+    if (needsRender) render();
+    lastRevision = revision;
+    lastChecked = new Date().toISOString();
+    freshness(data);
+    set('error','');
+  } catch(e) {
+    byId('connection').dataset.mode = 'offline';
+    set('connection', 'Verversen mislukt · laatste succesvolle controle ' + date(lastChecked));
+    set('error', e.message);
+  } finally { loading = false; }
+}
+document.addEventListener('click', event => {
+  const button = event.target.closest('button[data-wallet]');
+  if (!button || !data || button.disabled) return;
+  selected = button.dataset.wallet;
+  byId('account').value = 'all';
+  render();
+});
+document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => {
+  document.querySelectorAll('nav a').forEach(n => n.classList.toggle('active', n === a));
+}));
+byId('refresh').onclick = load;
+byId('account').onchange = renderTransactions;
+byId('csv').onclick = () => {
+  if (!data) return;
+  const keys = ['order_id','account','symbol','side','quantity','price','fx','notional_cents','fee_cents','tax_cents','fx_cost_cents','cash_delta_cents','market_at'];
+  const quote = value => '"' + String(value ?? '').replaceAll('"','""') + '"';
+  const csv = [keys.join(','), ...transactions().map(row => keys.map(key => quote(row[key])).join(','))].join('\n');
+  const url = URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'paper-transactions-' + selected + '.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+window.addEventListener('resize', () => { if (data) draw(); });
+window.addEventListener('focus', load);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+load();
+setInterval(load, 15000);
+</script>
+</body></html>
